@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>Space Industry Experts</title>
+</head>
+
+<body>
+
+    <h1>Space Industry Experts</h1>
+
+    <form action="/search" method="POST">
+
+        <p>
+            <label>URL containing the expert list:</label><br>
+            <input type="text" name="url" size="70" required>
+        </p>
+
+        <p>
+            <label>Wipe existing database?</label><br>
+
+            <select name="wipe">
+                <option value="n">No</option>
+                <option value="y">Yes</option>
+            </select>
+        </p>
+
+        <p>
+            <label>Maximum number of experts:</label><br>
+            <input type="number" name="limit_exp" value="5" min="1" required>
+        </p>
+
+        <button type="submit">Fetch Experts</button>
+
+    </form>
+
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+
+    {% if records %}
+        <h2>Results</h2>
+
+        {% for name, designation, source_url in records %}
+
+            <hr>
+
+            <p>
+                <strong>Name:</strong> {{ name }}
+            </p>
+
+            <p>
+                <strong>Designation:</strong> {{ designation }}
+            </p>
+
+            <p>
+                <strong>Source:</strong> {{ source_url }}
+            </p>
+        {% endfor %}
+    {% endif %}
+
+</body>
+
+</html>
